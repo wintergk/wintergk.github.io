@@ -1,5 +1,24 @@
-_site
-.sass-cache
-.jekyll-cache
+# --- Jekyll Build Artifacts ---
+# If GitHub builds your site, do not commit these folders.
+_site/
+.sass-cache/
+.jekyll-cache/
 .jekyll-metadata
-vendor
+
+# --- Node / Modern Frontend Frameworks ---
+# If you use React, Vue, Astro, or Tailwind, ignore the dependency folder.
+node_modules/
+dist/
+build/
+
+# --- Bundler / Ruby Dependencies ---
+# GitHub Pages uses its own environment; local gems and locks are unneeded.
+.bundle/
+vendor/
+Gemfile.lock
+
+# --- Operating System & IDE Files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
