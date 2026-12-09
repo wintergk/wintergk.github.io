@@ -17,12 +17,40 @@
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
     <header class="topbar">
-      <a class="brand" href="{{ '/' | relative_url }}"
+      <a
+        class="brand"
+        href="{{ '/' | relative_url }}"
+        data-ko="{{ site.title_ko | default: site.title | escape }}"
+        data-en="{{ site.title_en | default: site.title | escape }}"
         >{{ site.title | escape }}</a
       >
-      <nav aria-label="주요 메뉴">
-        <a href="{{ '/search/' | relative_url }}">이 블로그에서 검색</a>
-        {% if site.portfolio_url != '' %}<a href="{{ site.portfolio_url }}"
+      <nav class="topbar-tools" aria-label="주요 메뉴">
+        <label
+          class="sr-only"
+          for="global-search"
+          data-ko="이 블로그에서 검색"
+          data-en="Search in this blog"
+          >이 블로그에서 검색</label
+        >
+        <div class="search-control">
+          <input
+            id="global-search"
+            type="search"
+            placeholder="이 블로그에서 검색"
+            autocomplete="off"
+            aria-controls="global-search-results"
+            aria-expanded="false"
+          />
+          <ul
+            id="global-search-results"
+            class="global-search-results"
+            role="listbox"
+          ></ul>
+        </div>
+        {% if site.portfolio_url != '' %}<a
+          href="{{ site.portfolio_url }}"
+          data-ko="포트폴리오"
+          data-en="Portfolio"
           >포트폴리오</a
         >{% endif %}
       </nav>
@@ -39,16 +67,28 @@
             {{ site.author_name | slice: 0 }}
           </div>
           {% endif %}
-          <h2>{{ site.author_name }}</h2>
-          <p>{{ site.author_bio }}</p>
+          <h2
+            data-ko="{{ site.author_name_ko | default: site.author_name | escape }}"
+            data-en="{{ site.author_name_en | default: site.author_name | escape }}"
+          >
+            {{ site.author_name | escape }}
+          </h2>
+          <p
+            data-ko="{{ site.author_bio | escape }}"
+            data-en="{{ site.author_bio_en | default: site.author_bio | escape }}"
+          >
+            {{ site.author_bio }}
+          </p>
         </div>
-        <h3>카테고리</h3>
+        <h3 data-ko="카테고리" data-en="Categories">카테고리</h3>
         <nav class="category-nav" aria-label="카테고리">
           {% assign category_groups = site.categories | sort %}
           <ul>
             {% for category in category_groups %}
             <li>
               <a
+                data-ko="{{ category[0] | escape }}"
+                data-en="{{ category[0] | escape }}"
                 href="{{ '/categories/' | relative_url }}#{{ category[0] | slugify }}"
                 >{{ category[0] }}</a
               >
@@ -59,6 +99,8 @@
                 {% for subcategory in subcategories %}
                 <li>
                   <a
+                    data-ko="{{ subcategory | escape }}"
+                    data-en="{{ subcategory | escape }}"
                     href="{{ '/categories/' | relative_url }}#{{ subcategory | slugify }}"
                     >{{ subcategory }}</a
                   >
@@ -80,10 +122,14 @@
         {% if site.linkedin_url != '' %}<a href="{{ site.linkedin_url }}"
           >LinkedIn</a
         >{% endif %}
-        <a href="{{ '/' | relative_url }}" lang="ko" hreflang="ko">한국어</a>
-        <a href="{{ '/en/' | relative_url }}" lang="en" hreflang="en"
-          >English</a
+        <button
+          class="language-toggle"
+          type="button"
+          data-language-toggle
+          aria-label="Change language"
         >
+          English
+        </button>
       </nav>
     </footer>
     <button
@@ -92,8 +138,11 @@
       aria-label="최상단으로 이동"
       title="최상단으로 이동"
     >
-      ↑
+      ▲
     </button>
+    <script id="post-index" type="application/json">
+      [{% for post in site.posts %}{"title":{{ post.title | jsonify }},"url":{{ post.url | relative_url | jsonify }},"content":{{ post.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}]
+    </script>
     <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   </body>
 </html>
