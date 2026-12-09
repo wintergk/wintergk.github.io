@@ -1,0 +1,211 @@
+:root {
+  color-scheme: light;
+  --color-background: #b0bfbf;
+  --color-surface: #f2f2f2;
+  --color-text: #595959;
+  --color-ink: #0d0d0d;
+  --color-accent: #bf5339;
+  --color-forest: #184040;
+  --color-brown: #402e18;
+  --color-rule: rgba(24, 64, 64, 0.25);
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+}
+a {
+  color: var(--color-forest);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  color: var(--color-accent);
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 20;
+  background: var(--color-surface);
+  padding: 0.75rem;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 3.5rem;
+  padding: 0.65rem max(1.25rem, calc((100% - 76rem) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-rule);
+}
+.topbar .brand {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.topbar nav,
+.site-footer nav {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.site-shell {
+  width: min(76rem, 100% - 2rem);
+  margin: 1.5rem auto;
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.sidebar,
+.content {
+  background: var(--color-surface);
+  border: 1px solid var(--color-rule);
+  border-radius: 4px;
+}
+.sidebar {
+  position: sticky;
+  top: 5rem;
+  max-height: calc(100vh - 6rem);
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+.profile {
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-rule);
+}
+.profile h2 {
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  margin: 0.75rem 0 0.35rem;
+}
+.profile p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.avatar {
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.avatar-placeholder {
+  margin: auto;
+  display: grid;
+  place-items: center;
+  background: var(--color-forest);
+  color: var(--color-surface);
+  font-size: 2rem;
+}
+.sidebar h3 {
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+.category-nav ul {
+  list-style: none;
+  padding-left: 0.85rem;
+}
+.category-nav > ul {
+  padding-left: 0;
+}
+.category-nav li {
+  margin: 0.45rem 0;
+}
+.content {
+  min-width: 0;
+  padding: clamp(1.25rem, 4vw, 3rem);
+}
+.content img {
+  max-width: 100%;
+  height: auto;
+}
+.content pre,
+.content code {
+  font-family: var(--font-mono);
+}
+.content pre {
+  overflow-x: auto;
+  padding: 1rem;
+  background: #e8ecea;
+  border-radius: 4px;
+}
+.content blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--color-brown);
+  color: var(--color-text);
+}
+.content hr {
+  border: 0;
+  border-top: 1px solid var(--color-rule);
+}
+.site-footer {
+  border-top: 1px solid var(--color-rule);
+  padding: 1.25rem max(1.25rem, calc((100% - 76rem) / 2));
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  background: var(--color-surface);
+}
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-brown);
+  color: white;
+  font-size: 1.4rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #0003;
+}
+@media (max-width: 760px) {
+  .site-shell {
+    grid-template-columns: 1fr;
+    width: min(100% - 1rem, 48rem);
+    margin: 0.5rem auto;
+  }
+  .sidebar {
+    position: static;
+    max-height: 15rem;
+  }
+  .topbar {
+    padding-inline: 1rem;
+  }
+  .topbar nav {
+    gap: 0.7rem;
+    font-size: 0.85rem;
+  }
+  .site-footer {
+    flex-direction: column;
+    padding-inline: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

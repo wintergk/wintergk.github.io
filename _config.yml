@@ -18,16 +18,24 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Garyeong Kim
+title: Personal Space
 email: aapa2222@naver.com
+
 description: >- # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-baseurl: '' # the subpath of your site, e.g. /blog
-url: 'https://wintergk.github.io/' # the base hostname & protocol for your site, e.g. http://example.com
+  직장인 일상 기술 블로그 입니다. 일하면서 궁금했던 기술을 공부하고 포스팅합니다.
+baseurl: "" # the subpath of your site, e.g. /blog
+url: "https://wintergk.github.io/" # the base hostname & protocol for your site, e.g. http://example.com
 # twitter_username:
 github_username: wintergk
+linkedin_url: "https://www.linkedin.com/in/wintergk/"
+portfolio_url: "https://wintergk.github.io/portfolio/"
+
+author_name: 가령
+author_bio: >-
+  공부한 내용을 기록합니다.
+  클라우드, DevOps, IaC, CI/CD, Kubernetes 에 관심을 가지고 있습니다.
+author_avatar: "/assets/images/profile_2026.jpeg"
+language: ko
 
 # Build settings
 theme: minima
